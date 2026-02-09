@@ -43,8 +43,12 @@ cd spring-boot-migration-agent
 # Install dependencies
 pip install -r requirements.txt
 
-# Set your Anthropic API key
-export ANTHROPIC_API_KEY="your-api-key-here"
+# Set your Google Gemini API key
+export GOOGLE_API_KEY="your-google-api-key-here"
+
+# Or create a .env file
+cp .env.example .env
+# Edit .env and add your API key
 ```
 
 ### Check System Requirements
@@ -262,8 +266,12 @@ def create_github_pr(owner, repo, branch_name, pr_title, pr_body, token):
 ### Environment Variables
 
 ```bash
-# The Gemini API key is already configured in nodes/fixer.py
-# No environment setup needed!
+# Set your Google Gemini API key
+export GOOGLE_API_KEY="your-google-api-key"
+
+# Or use a .env file
+cp .env.example .env
+# Edit .env and add: GOOGLE_API_KEY=your-key-here
 ```
 
 ### Optional Configuration
@@ -319,8 +327,14 @@ brew install openjdk@17  # macOS
 
 **API Key issues**
 ```bash
-# The Gemini API key is already hardcoded in nodes/fixer.py
-# No setup needed!
+# Check if set
+echo $GOOGLE_API_KEY
+
+# Set it
+export GOOGLE_API_KEY="your-key-here"
+
+# Or add to .env file
+echo 'GOOGLE_API_KEY=your-key-here' > .env
 ```
 
 ### Debug Mode

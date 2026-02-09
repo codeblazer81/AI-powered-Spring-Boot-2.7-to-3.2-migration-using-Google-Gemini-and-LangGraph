@@ -3,9 +3,13 @@ Fixer Node for Spring Boot Migration Agent.
 Uses Google Gemini to fix Java code issues during Spring Boot 2 to 3 migration.
 """
 import os
+from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import HumanMessage
 from state import AgentState
+
+# Load environment variables
+load_dotenv()
 
 
 def fix_code(state: AgentState) -> dict:
@@ -40,10 +44,14 @@ def fix_code(state: AgentState) -> dict:
             file_content = file.read()
         
         # Initialize Google Gemini
+        api_key = os.getenv("GOOGLE_API_KEY")
+        if not api_key:
+            raise ValueError("GOOGLE_API_KEY environment variable not set. Please set it in .env file or export it.")
+        
         llm = ChatGoogleGenerativeAI(
             model="gemini-pro",
             temperature=0.1,
-            google_api_key="AIzaSyA3QvCxu5QzIbn6Wdhg_6GE-lUVcqcCaic"
+            google_api_key=api_key
         )
         
         # Create the prompt for fixing the code

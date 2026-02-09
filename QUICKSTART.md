@@ -10,8 +10,12 @@ pip install -r requirements.txt
 
 ### Step 2: Set Up API Key
 ```bash
-# The Gemini API key is already configured in the code
-# No environment setup needed!
+# Set your Google Gemini API key
+export GOOGLE_API_KEY="your-google-api-key-here"
+
+# Or create a .env file
+cp .env.example .env
+# Edit .env and add your API key
 ```
 
 ### Step 3: Run the Demo

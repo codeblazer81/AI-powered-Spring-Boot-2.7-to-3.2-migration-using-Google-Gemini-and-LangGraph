@@ -285,9 +285,8 @@ def check_environment():
     """Check environment variables."""
     issues = []
     
-    # Gemini API key is hardcoded in fixer.py, so no environment check needed
-    # if not os.getenv("GOOGLE_API_KEY"):
-    #     issues.append("GOOGLE_API_KEY not set. This is required for Google Gemini.")
+    if not os.getenv("GOOGLE_API_KEY"):
+        issues.append("GOOGLE_API_KEY not set. This is required for Google Gemini.")
     
     return issues
 
